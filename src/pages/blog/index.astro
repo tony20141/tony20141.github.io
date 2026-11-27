@@ -10,7 +10,7 @@ const excerpt = (body, n = 160) => {
 ---
 
 <Layout title="Blog" description="Notes from the road — Linux, markdown, and learning.">
-  <div class="wrap">
+  <div class="container">
     <div class="page-head">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">home</a>
@@ -21,11 +21,10 @@ const excerpt = (body, n = 160) => {
     </div>
     <div class="post-list">
       {
-        posts.map((post, i) => (
+        posts.map((post) => (
           <a
-            class="post-row reveal"
-            href={`/blog/${post.id.replace(/\.md$/, '')}/`}
-            style={`animation-delay:${i * 40}ms`}>
+            class="post-row reveal-on-scroll"
+            href={`/blog/${post.id.replace(/\.md$/, '')}/`}>
             <time class="post-date" datetime={post.data.date.toISOString()}>
               {post.data.date.toISOString().slice(0, 10)}
             </time>

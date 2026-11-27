@@ -9,33 +9,100 @@ const banks = projects.filter((p) => p.hasMd).length;
 ---
 
 <Layout>
-  <div class="wrap">
+  <div class="container">
     <section class="hero">
-      <span class="kicker">cyber security · cloud · learning with AI · hands-on helpdesk</span>
-      <h1>Build things don't yet understand, on purpose.</h1>
-      <p class="tagline">
-        6 years helpdesk, multiple location, M365 specialist, 1 year layer-1 security, Cyber Security &amp; Cloud Admin
-        diploma. Started with zero code knowledge; now I pair AI with my own curiosity to learn by building.
-      </p>
-      <div class="hero-cta">
-        <a class="btn" href="#projects">browse projects ↓</a>
-        <a class="btn btn-ghost" href="/blog/">read the blog</a>
-        <a class="btn btn-ghost" href={SITE.github} rel="me">github ↗</a>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">cyber security · cloud · learning with AI · hands-on helpdesk</p>
+          <h1>Build things don't yet understand, on purpose.</h1>
+          <p class="hero-lead">
+            5 years helpdesk, multiple location, M365 specialist, 1 year layer-1 security, Cyber Security &amp; Cloud
+            Admin diploma. Started with zero code knowledge; now I pair AI with my own curiosity to learn by building.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Browse projects ↓</a>
+            <a class="btn" href="/blog/">Read the blog</a>
+            <a class="btn" href={SITE.github} rel="me">GitHub ↗</a>
+          </div>
+        </div>
+
+        <aside class="weather-card" aria-label="Local weather based on visitor IP">
+          <div class="weather-head">
+            <span class="weather-title">Live Weather</span>
+            <span class="spec-tag" id="weather-source">Detecting IP…</span>
+          </div>
+
+          <output class="weather-main" id="weather-output" aria-live="polite">
+            <div>
+              <div class="weather-place" id="weather-place">Vancouver, BC, Canada</div>
+              <div class="weather-cond" id="weather-cond">Loading local forecast…</div>
+            </div>
+            <div class="weather-temp-wrap">
+              <span class="weather-icon" id="weather-icon" aria-hidden="true">⛅</span>
+              <span class="weather-temp" id="weather-temp">--°C</span>
+            </div>
+          </output>
+
+          <div class="weather-metrics">
+            <div class="weather-metric">
+              <span class="wm-label">Feels like</span>
+              <span class="wm-val" id="weather-feels">--</span>
+            </div>
+            <div class="weather-metric">
+              <span class="wm-label">Humidity</span>
+              <span class="wm-val" id="weather-humidity">--</span>
+            </div>
+            <div class="weather-metric">
+              <span class="wm-label">Wind</span>
+              <span class="wm-val" id="weather-wind">--</span>
+            </div>
+          </div>
+
+          <div class="weather-foot">
+            <span id="weather-ip">IP: resolving…</span>
+            <div class="weather-controls">
+              <button class="btn btn-sm" id="weather-unit" type="button" aria-label="Switch temperature unit">°C / °F</button>
+              <button class="btn btn-sm" id="weather-refresh" type="button" aria-label="Refresh weather">↻</button>
+            </div>
+          </div>
+        </aside>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="num">{String(projects.length).padStart(2, '0')}</div><div class="lbl">projects</div></div>
-        <div class="stat"><div class="num">{String(banks).padStart(2, '0')}</div><div class="lbl">markdown sources</div></div>
-        <div class="stat"><div class="num">∞</div><div class="lbl">things to learn</div></div>
+
+      <div class="capability-strip" aria-label="Site highlights">
+        <div class="cap-cell">
+          <span class="cap-label">Projects</span>
+          <span class="cap-val">{String(projects.length).padStart(2, '0')}</span>
+          <span class="cap-sub">Hands-on study &amp; labs</span>
+        </div>
+        <div class="cap-cell">
+          <span class="cap-label">Markdown sources</span>
+          <span class="cap-val">{String(banks).padStart(2, '0')}</span>
+          <span class="cap-sub">Searchable notes &amp; banks</span>
+        </div>
+        <div class="cap-cell">
+          <span class="cap-label">Things to learn</span>
+          <span class="cap-val">∞</span>
+          <span class="cap-sub">Always in progress</span>
+        </div>
       </div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <span class="kicker">the work</span>
-      <h2 class="section-title" id="projects-title">Project Notes</h2>
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">The work</p>
+          <h2 id="projects-title">Project Notes</h2>
+        </div>
+        <p class="text-sm">
+          Networking, Linux, Java, Azure AI, physical &amp; cloud security notes — compiled directly from Markdown
+          sources.
+        </p>
+      </div>
+
       <div class="projects-grid">
         {
-          projects.map((p, i) => (
-            <a class="card reveal" href={p.url} style={`animation-delay:${(i % 6) * 40}ms`}>
+          projects.map((p) => (
+            <a class="project-card reveal-on-scroll" href={p.url}>
               <div class="card-cover">
                 {p.cover ? (
                   <img src={p.cover} alt={`${p.title} cover`} loading="lazy" />
@@ -47,7 +114,9 @@ const banks = projects.filter((p) => p.hasMd).length;
               <div class="card-body">
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
-                <span class="card-foot">view project <span class="arrow">→</span></span>
+                <span class="card-foot">
+                  view project <span class="arrow" aria-hidden="true">→</span>
+                </span>
               </div>
             </a>
           ))
@@ -55,13 +124,19 @@ const banks = projects.filter((p) => p.hasMd).length;
       </div>
     </section>
 
-    <section class="section" id="videos" aria-labelledby="videos-title">
-      <span class="kicker">hands on</span>
-      <h2 class="section-title" id="videos-title">Project Videos</h2>
+    <section class="section section-deferred" id="videos" aria-labelledby="videos-title">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Hands on</p>
+          <h2 id="videos-title">Project Videos</h2>
+        </div>
+        <p class="text-sm">Hardware upgrades, OS migrations, and build logs recorded along the way.</p>
+      </div>
+
       <div class="videos-grid">
         {
           VIDEOS.map((v) => (
-            <div class="video-card reveal">
+            <div class="video-card reveal-on-scroll">
               <div class="frame">
                 <iframe
                   src={v.embed}
@@ -80,17 +155,23 @@ const banks = projects.filter((p) => p.hasMd).length;
       </div>
     </section>
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <span class="kicker">whoami</span>
-      <h2 class="section-title" id="about-title">About Me</h2>
-      <div class="about-box reveal">
+    <section class="section section-deferred" id="about" aria-labelledby="about-title">
+      <div class="section-header">
         <div>
+          <p class="section-kicker">whoami</p>
+          <h2 id="about-title">About Me</h2>
+        </div>
+        <p class="text-sm">Background, certifications, and how to get in touch.</p>
+      </div>
+
+      <div class="about-box reveal-on-scroll">
+        <div class="about-copy">
           <p>I started most of the codes with 0-code knowledge.</p>
           <p>
-            I'm not a programmer, but I'm trying to use AI with my love &amp; understanding to build
-            &amp; learn from these projects with codes.
+            I'm not a programmer, but I'm trying to use AI with my love &amp; understanding to build &amp; learn from
+            these projects with codes.
           </p>
-          <p>3 years Helpdesk position in an organization with 5000+ users.</p>
+          <p>5 years Helpdesk position in an organization with 5000+ users.</p>
           <p>1 year layer 1 implementation in security.</p>
           <p>Cyber Security and Cloud Admin — 2 years diploma.</p>
           <p>
@@ -108,4 +189,181 @@ const banks = projects.filter((p) => p.hasMd).length;
       </div>
     </section>
   </div>
+
+  <script>
+    // Client-side IP Weather Gadget (100% static-compatible for Cloudflare free host).
+    // Reads visitor's public IP via free CORS-enabled endpoints; falls back to Vancouver, BC, Canada.
+    const FALLBACK_LOC = {
+      city: 'Vancouver',
+      region: 'BC',
+      country: 'Canada',
+      latitude: 49.2827,
+      longitude: -123.1207,
+      ip: null,
+      fromIp: false,
+    };
+
+    const WMO = {
+      0: ['Clear sky', '☀️', '🌙'],
+      1: ['Mainly clear', '🌤️', '🌙'],
+      2: ['Partly cloudy', '⛅', '☁️'],
+      3: ['Overcast', '☁️', '☁️'],
+      45: ['Foggy', '🌫️', '🌫️'],
+      48: ['Rime fog', '🌫️', '🌫️'],
+      51: ['Light drizzle', '🌦️', '🌧️'],
+      53: ['Drizzle', '🌦️', '🌧️'],
+      55: ['Dense drizzle', '🌧️', '🌧️'],
+      61: ['Light rain', '🌦️', '🌧️'],
+      63: ['Moderate rain', '🌧️', '🌧️'],
+      65: ['Heavy rain', '🌧️', '🌧️'],
+      71: ['Light snow', '🌨️', '🌨️'],
+      73: ['Snow', '❄️', '❄️'],
+      75: ['Heavy snow', '❄️', '❄️'],
+      77: ['Snow grains', '🌨️', '🌨️'],
+      80: ['Rain showers', '🌦️', '🌧️'],
+      81: ['Moderate showers', '🌧️', '🌧️'],
+      82: ['Heavy showers', '⛈️', '⛈️'],
+      85: ['Snow showers', '🌨️', '🌨️'],
+      86: ['Heavy snow showers', '❄️', '❄️'],
+      95: ['Thunderstorm', '⛈️', '⛈️'],
+      96: ['Thunderstorm & hail', '⛈️', '⛈️'],
+      99: ['Severe thunderstorm', '⛈️', '⛈️'],
+    };
+
+    const els = {
+      source: document.getElementById('weather-source'),
+      place: document.getElementById('weather-place'),
+      cond: document.getElementById('weather-cond'),
+      icon: document.getElementById('weather-icon'),
+      temp: document.getElementById('weather-temp'),
+      feels: document.getElementById('weather-feels'),
+      humidity: document.getElementById('weather-humidity'),
+      wind: document.getElementById('weather-wind'),
+      ip: document.getElementById('weather-ip'),
+      unitBtn: document.getElementById('weather-unit'),
+      refreshBtn: document.getElementById('weather-refresh'),
+    };
+
+    let unit = 'C';
+    let lastCurrent = null;
+
+    function fetchWithTimeout(url, ms = 4000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+    }
+
+    async function resolveIpLocation() {
+      // Primary: ipwho.is (free, no key, CORS-enabled)
+      try {
+        const res = await fetchWithTimeout('https://ipwho.is/', 4000);
+        if (res.ok) {
+          const d = await res.json();
+          if (d && d.success !== false && Number.isFinite(Number(d.latitude)) && Number.isFinite(Number(d.longitude))) {
+            return {
+              city: d.city || 'Unknown city',
+              region: d.region_code || d.region || '',
+              country: d.country || '',
+              latitude: Number(d.latitude),
+              longitude: Number(d.longitude),
+              ip: d.ip || null,
+              fromIp: true,
+            };
+          }
+        }
+      } catch {}
+
+      // Secondary: geojs.io (free, no key, CORS-enabled)
+      try {
+        const res = await fetchWithTimeout('https://get.geojs.io/v1/ip/geo.json', 4000);
+        if (res.ok) {
+          const d = await res.json();
+          if (d && Number.isFinite(Number(d.latitude)) && Number.isFinite(Number(d.longitude))) {
+            return {
+              city: d.city || 'Unknown city',
+              region: d.region || '',
+              country: d.country || '',
+              latitude: Number(d.latitude),
+              longitude: Number(d.longitude),
+              ip: d.ip || null,
+              fromIp: true,
+            };
+          }
+        }
+      } catch {}
+
+      // Default fallback: Vancouver, BC, Canada
+      return { ...FALLBACK_LOC };
+    }
+
+    function formatTemp(celsius) {
+      if (!Number.isFinite(celsius)) return '--';
+      const val = unit === 'F' ? (celsius * 9) / 5 + 32 : celsius;
+      return `${Math.round(val)}°${unit}`;
+    }
+
+    function renderWeather() {
+      if (!lastCurrent) return;
+      const code = lastCurrent.weather_code;
+      const isDay = lastCurrent.is_day !== 0;
+      const [label, dayIcon, nightIcon] = WMO[code] || ['Current conditions', '🌡️', '🌡️'];
+
+      els.cond.textContent = label;
+      els.icon.textContent = isDay ? dayIcon : nightIcon;
+      els.temp.textContent = formatTemp(lastCurrent.temperature_2m);
+      els.feels.textContent = formatTemp(lastCurrent.apparent_temperature);
+      els.humidity.textContent =
+        Number.isFinite(lastCurrent.relative_humidity_2m) ? `${Math.round(lastCurrent.relative_humidity_2m)}%` : '--';
+      els.wind.textContent =
+        Number.isFinite(lastCurrent.wind_speed_10m) ? `${Math.round(lastCurrent.wind_speed_10m)} km/h` : '--';
+    }
+
+    async function loadWeather() {
+      if (els.source) {
+        els.source.textContent = 'Detecting IP…';
+        els.source.className = 'spec-tag';
+      }
+      if (els.cond) els.cond.textContent = 'Loading local forecast…';
+
+      const loc = await resolveIpLocation();
+      const placeParts = [loc.city, loc.region, loc.country].filter(Boolean);
+      els.place.textContent = placeParts.join(', ') || 'Vancouver, BC, Canada';
+
+      if (loc.fromIp) {
+        els.source.textContent = 'Via Public IP';
+        els.source.className = 'spec-tag is-supported';
+        els.ip.textContent = loc.ip ? `IP: ${loc.ip}` : 'IP detected';
+      } else {
+        els.source.textContent = 'Default · Vancouver';
+        els.source.className = 'spec-tag is-fallback';
+        els.ip.textContent = 'IP unavailable — showing default';
+      }
+
+      try {
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.latitude)}` +
+          `&longitude=${encodeURIComponent(loc.longitude)}` +
+          `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&timezone=auto`;
+        const res = await fetchWithTimeout(url, 5000);
+        if (!res.ok) throw new Error('Weather API error');
+        const data = await res.json();
+        lastCurrent = data.current;
+        renderWeather();
+      } catch {
+        els.cond.textContent = 'Weather service temporarily unreachable';
+        els.temp.textContent = '--';
+      }
+    }
+
+    els.unitBtn?.addEventListener('click', () => {
+      unit = unit === 'C' ? 'F' : 'C';
+      renderWeather();
+    });
+
+    els.refreshBtn?.addEventListener('click', () => {
+      loadWeather();
+    });
+
+    loadWeather();
+  </script>
 </Layout>

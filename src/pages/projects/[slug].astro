@@ -24,7 +24,7 @@ const itemHtml = bank ? await Promise.all(bankItemHtml) : [];
 ---
 
 <Layout title={title} description={`${project.title} — ${project.description}`}>
-  <div class="wrap">
+  <div class="container">
     <div class="page-head">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">home</a>
@@ -63,7 +63,7 @@ const itemHtml = bank ? await Promise.all(bankItemHtml) : [];
                     data-num={i + 1}
                     data-title={it.title.toLowerCase()}
                     data-body="">
-                    <span class="mono kicker">▸ section</span>
+                    <span class="mono section-kicker">section</span>
                     <h2>{it.title}</h2>
                   </div>
                 ) : (
@@ -77,7 +77,7 @@ const itemHtml = bank ? await Promise.all(bankItemHtml) : [];
                     <h2>
                       <span class="qno">{String(i + 1).padStart(3, '0')}</span>
                       {it.num && it.num !== String(i + 1) ? (
-                        <span class="mono" style="color:var(--muted);font-size:.8rem">#{it.num}</span>
+                        <span class="mono muted" style="font-size:.8rem">#{it.num}</span>
                       ) : null}
                       <span>{it.title}</span>
                     </h2>
@@ -91,9 +91,9 @@ const itemHtml = bank ? await Promise.all(bankItemHtml) : [];
             nothing matches — try a shorter keyword
           </div>
           <div class="bank-pager" id="bank-pager" hidden>
-            <button class="btn btn-ghost" id="bank-prev" type="button">← prev</button>
+            <button class="btn" id="bank-prev" type="button">← prev</button>
             <span class="page-info" id="bank-pageinfo"></span>
-            <button class="btn btn-ghost" id="bank-next" type="button">next →</button>
+            <button class="btn" id="bank-next" type="button">next →</button>
           </div>
         </div>
       ) : (
